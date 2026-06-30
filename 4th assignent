@@ -1,0 +1,54 @@
+create database College;
+use college;
+create table Students(
+    Name VARCHAR(20),
+    Subject VARCHAR(20),
+    Marks INT
+);
+insert into Students VALUES
+('mari','Maths',80),
+('Priya','Maths',90),
+('Anu','Science',75),
+('umarnath','Science',85);
+select * from Students;
+output 
+ Name      Subject  Marks 
+ mari      Maths       80 
+ Priya     Maths       90 
+ Anu       Science     75 
+ umarnath  Science     85 
+SELECT Subject, SUM(Marks)
+FROM Students
+GROUP BY Subject;
+output
+ Subject  SUM(Marks) 
+ Maths           170 
+ Science         160 
+
+SELECT MAX(Marks), MIN(Marks), AVG(Marks)
+FROM Students;
+output 
+ MAX(Marks) MIN(Marks)  AVG(Marks) 
+ 90          75         82.5000    
+
+CREATE TABLE Food (
+    Food_Item VARCHAR(20),
+    Category VARCHAR(20),
+    Price INT
+);
+INSERT INTO Food VALUES
+('Biscuit','Snacks',50),
+('Chips','Snacks',30),
+('Burger','Fast Food',90),
+('Pizza','Fast Food',250),
+('Apple','Fruit',80);
+SELECT Category, Food_Item, Price
+FROM Food
+WHERE Price < 100
+GROUP BY Category, Food_Item, Price;
+output 
+ Category   Food_Item  Price 
+ Fruit      Apple         80 
+ Snacks     Biscuit       50 
+ Snacks     Chips         30 
+ Fast Food  Burger        90 
